@@ -1,0 +1,22 @@
+name: Run the PostgreSQL as a service
+on:
+    push:
+        branches:
+            - main
+jobs:
+  test-db:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: password
+        ports:
+          - 5432:5432
+    steps:
+      - name: Connect to Database
+        run: |
+          sudo apt-get install -y postgresql-client
+          psql -h localhost -U postgres -c "SELECT 'Connection Successful!';"
+        env:
+          PGPASSWORD: password
